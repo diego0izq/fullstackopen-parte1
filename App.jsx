@@ -1,24 +1,51 @@
-import Course from './components/Course'
-import Counter from './components/Counter'
+import { useState, useEffect } from 'react'
+import api from './services/api'
 
-const App = () => {
+function App() {
+  const [persons, setPersons] = useState([])
+  const [newName, setNewName] = useState('')
 
-  const course = {
-    name: 'Half Stack application development',
-    parts: [
-      { id: 1, name: 'Fundamentals of React', exercises: 10 },
-      { id: 2, name: 'Using props to pass data', exercises: 7 },
-      { id: 3, name: 'State of a component', exercises: 14 }
-    ]
+  // GET (fetch datos)
+  useEffect(() => {
+    api.getAll().then(response => {
+      setPersons(response.data)
+    })
+  }, [])
+
+  // POST (crear dato)
+  const addPerson = (event) => {
+    event.preventDefault()
+
+    const personObject = {
+      name: newName
+    }
+
+    api.create(personObject).then(response => {
+      setPersons(persons.concat(response.data))
+      setNewName('')
+    })
   }
 
   return (
     <div>
-      <Course course={course} />
-      <hr />
-      <Counter />
+      <h2>Lista de Usuarios</h2>
+
+      <form onSubmit={addPerson}>
+        <input 
+          value={newName}
+          onChange={(e) => setNewName(e.target.value)}
+        />
+        <button type="submit">Agregar</button>
+      </form>
+
+      <ul>
+        {persons.map(person => (
+          <li key={person.id}>{person.name}</li>
+        ))}
+      </ul>
     </div>
   )
 }
 
 export default App
+``

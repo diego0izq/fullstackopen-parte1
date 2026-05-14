@@ -1,57 +1,43 @@
-# Parte 1: Fundamentos de React - FullStackOpen
+# Parte 2: Comunicación con el Servidor y Formularios
 
 ## Descripción
-Este repositorio contiene la solución completa de los ejercicios de la Parte 1 del curso FullStackOpen, enfocado en el desarrollo front-end moderno con React.
-
-En esta sección se abordan los conceptos fundamentales para la construcción de aplicaciones web dinámicas utilizando componentes, estados y manejo de datos.
+Este proyecto implementa los conceptos de la Parte 2 de FullStackOpen, enfocados en el manejo de estado complejo, formularios, consumo de APIs y renderización dinámica.
 
 ---
 
-## Tecnologías Utilizadas
+## Tecnologías
 - React
-- JavaScript (ES6+)
-- Node.js
+- Axios
+- JavaScript ES6+
 
 ---
 
-## Ejercicios Completados
-Se resolvieron todos los ejercicios correspondientes a:
-- Introducción a React
-- Componentes
-- Props
-- Estados (useState)
+## Funcionalidades
+- Renderización de listas con map()
+- Formularios controlados
 - Manejo de eventos
+- Consumo de API (GET, POST)
+- Uso de useEffect para efectos secundarios
 
 ---
 
-## Reflexión sobre el Aprendizaje
+## Reflexión Técnica
+Durante esta actividad aprendí a manejar el ciclo de vida de los componentes mediante el hook useEffect, el cual permite ejecutar lógica como la obtención de datos desde APIs externas.
 
-Durante el desarrollo de esta actividad, logré comprender cómo funciona React desde sus bases. Aprendí a estructurar aplicaciones mediante componentes reutilizables, lo cual facilita el mantenimiento del código.
+Uno de los principales retos fue comprender cómo funcionan las promesas al consumir APIs, ya que es necesario esperar la respuesta antes de actualizar el estado.
 
-Uno de los conceptos más importantes fue el uso de props, ya que permiten la comunicación entre componentes, haciendo que la aplicación sea más dinámica.
+También trabajé con formularios controlados, lo que implica sincronizar el valor de los inputs con el estado del componente, lo cual es esencial para crear interfaces interactivas.
 
-También comprendí el uso del hook useState, que permite manejar el estado dentro de los componentes. Este fue un desafío inicial, ya que implicó entender cómo React actualiza la interfaz de manera reactiva.
-
-### Desafíos Técnicos Superados
-- Entender el flujo de datos entre componentes
-- Manejar correctamente el estado sin modificarlo directamente
-- Uso adecuado de funciones de evento (onClick, onChange)
-- Evitar errores comunes como renders innecesarios
-
-### Conclusión
-Esta práctica fortaleció mis habilidades en desarrollo frontend y sentó bases sólidas para trabajar con React en proyectos más complejos.
+### Retos superados
+- Manejo de promesas con axios
+- Uso correcto de useEffect
+- Actualización del estado sin mutaciones
+- Renderizado dinámico con listas
 
 ---
 
-## 🔗 Enlaces
+## Ejecución
 
-📌 Repositorio:  
-https://github.com/diego0izq
-
----
-
-## ▶️ Cómo ejecutar el proyecto
 ```bash
 npm install
 npm run dev
-``
